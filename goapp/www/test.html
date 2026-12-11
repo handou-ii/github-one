@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SteamTools</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", sans-serif; margin: 0; color: #1f2328; }
+  header { background: #24292f; color: #fff; padding: 12px 24px; display: flex; gap: 18px; align-items: center; }
+  header a { color: #fff; text-decoration: none; font-size: 14px; }
+  main { padding: 24px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  .pill { display: inline-block; border: 1px solid #d0d7de; border-radius: 2em; padding: 1px 8px; font-size: 12px; color: #57606a; }
+  .row { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+  button { border: 1px solid #d0d7de; background: #f6f8fa; border-radius: 6px; padding: 5px 12px; font-size: 14px; cursor: pointer; }
+  h2 { font-size: 18px; margin: 22px 0 10px; border-bottom: 1px solid #d0d7de; padding-bottom: 6px; }
+  .asset { display: flex; justify-content: space-between; border: 1px solid #d0d7de; border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; }
+  .asset a { color: #0969da; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <a href="#">Code</a>
+  <a href="#">Issues</a>
+  <a href="#">Pull requests</a>
+  <a href="#">Actions</a>
+  <a href="#">Projects</a>
+  <a href="#">Wiki</a>
+  <a href="#">Security</a>
+  <a href="#">Insights</a>
+  <a href="#">Settings</a>
+</header>
+<main>
+  <h1>SteamTools</h1>
+  <span class="pill">Public</span>
+  <div class="row">
+    <button>Watch</button>
+    <button>Fork</button>
+    <button>Star</button>
+  </div>
+
+  <h2>Releases</h2>
+  <div class="row"><strong>Latest</strong></div>
+  <div class="asset"><a href="artifact.bin" download>Source code (zip)</a><span>2 MB</span></div>
+  <div class="asset"><a href="artifact.bin" download>Source code (tar.gz)</a><span>2 MB</span></div>
+
+  <h2>Assets</h2>
+  <div id="dynamic"></div>
+
+  <h2>Dictionary Coverage</h2>
+  <ul id="dictcheck" style="columns:3;font-size:12px;line-height:1.7">
+    <li data-exp="（更多）">(more)</li>
+    <li data-exp="128 个拉取请求被合并">128th pull request merged</li>
+    <li data-exp="4 (默认)">4 (Default)</li>
+    <li data-exp="且">AND</li>
+    <li data-exp="接受条款">Accept Terms</li>
+    <li data-exp="账户权限">Account permissions</li>
+    <li data-exp="已启用">Active</li>
+    <li data-exp="添加 README">Add a README</li>
+    <li data-exp="为您的快捷回复添加简短的标题">Add a short title to your reply</li>
+    <li data-exp="添加环境变量">Add environment variable</li>
+    <li data-exp="添加私有库">Add private repositories</li>
+    <li data-exp="所有 AI 额度 SKU">All AI Credit SKUs</li>
+    <li data-exp="其他用量">All other usage</li>
+    <li data-exp="允许来自市场的操作，">Allow actions by Marketplace</li>
+    <li data-exp="允许合并方法">Allowed merge methods</li>
+    <li data-exp="应用并重新加载">Apply and reload</li>
+    <li data-exp="您确定不希望仅仅是">Are you sure you don’t want to just</li>
+    <li data-exp="您确定要取消置顶讨论吗？">Are you sure you want to unpin this discussion?</li>
+    <li data-exp="为拉取请求指派多人受理。">Assign more than one person to a pull request.</li>
+    <li data-exp="攻击载体">Attack Vector</li>
+    <li data-exp="自动链接引用">Autolink references</li>
+    <li data-exp="自动化">Automation</li>
+    <li data-exp="回到顶部">Back to top</li>
+    <li data-exp="账单更新">Billing updates</li>
+    <li data-exp="分支和标签保护规则">Branch and tag protection rules</li>
+    <li data-exp="浏览文件">Browse files</li>
+    <li data-exp="构建者">Built by</li>
+    <li data-exp="CI/CD 与自动化">CI/CD and automation</li>
+    <li data-exp="取消计划">Cancel this plan</li>
+    <li data-exp="谨慎">Cautious</li>
+    <li data-exp="修改头像">Change your avatar</li>
+    <li data-exp="查看开发者站点，">Check out the Developer site</li>
+    <li data-exp="选择基础引用">Choose a base ref</li>
+    <li data-exp="清除当前搜索筛选器。">Clear current search filters.</li>
+    <li data-exp="关闭并放弃">Close and discard</li>
+    <li data-exp="代码质量操作">Code quality actions</li>
+    <li data-exp="代码空间设置">Codespace configuration</li>
+    <li data-exp="折叠文件树">Collapse file tree</li>
+    <li data-exp="关于议题和拉取请求的评论">Comments on Issues and Pull Requests</li>
+    <li data-exp="配置">Configurations</li>
+    <li data-exp="恭喜，一切就绪！">Congratulations, you're all set!</li>
+    <li data-exp="继续">Continue</li>
+    <li data-exp="对话已分享">Conversation shared</li>
+    <li data-exp="Copilot 学生">Copilot Student</li>
+    <li data-exp="Copilot 解决合并冲突中。">Copilot is resolving merge conflicts.</li>
+    <li data-exp="复制行">Copy lines</li>
+    <li data-exp="创建 HTML 工件">Create HTML artifact</li>
+    <li data-exp="那就注册个账户吧">Create an account</li>
+    <li data-exp="新建标签">Create new tag</li>
+    <li data-exp="创建、编辑、删除和列出自定义仓库角色。">Create, edit, delete and list custom repository roles.</li>
+    <li data-exp="当前计划">Current plan</li>
+    <li data-exp="自定义">Customize</li>
+    <li data-exp="谢绝">Decline</li>
+    <li data-exp="删除 “想法” 分类">Delete Ideas category</li>
+    <li data-exp="删除标签保护规则">Delete tag protection rule</li>
+    <li data-exp="交付记录">Deliveries</li>
+    <li data-exp="从分支部署">Deploy from a branch</li>
+    <li data-exp="分离此仓库…">Detaching this repository.</li>
+    <li data-exp="直接推送">Direct pushes</li>
+    <li data-exp="放弃批处理">Discard batch</li>
+    <li data-exp="不允许绕过上述设置">Do not allow bypassing the above settings</li>
+    <li data-exp="下载活动">Download activity</li>
+    <li data-exp="多邻国利用 GitHub Copilot 将开发速度提高了 25%">Duolingo boosts developer speed by 25% with GitHub Copilot</li>
+    <li data-exp="编辑 README">Edit README</li>
+    <li data-exp="编辑发行版">Edit release</li>
+    <li data-exp="电子邮箱地址无效或已被占用">Email is invalid or already taken</li>
+    <li data-exp="启用个人指导">Enable custom instructions</li>
+    <li data-exp="启用双因素身份验证。">Enabling two-factor authentication requirement.</li>
+    <li data-exp="事件">Event</li>
+    <li data-exp="排除对比分支">Exclude head</li>
+    <li data-exp="退出全屏">Exit fullscreen</li>
+    <li data-exp="探索 GitHub">Explore GitHub</li>
+    <li data-exp="特色">Featured</li>
+    <li data-exp="文件树">File tree</li>
+    <li data-exp="按标签筛选">Filter by labels</li>
+    <li data-exp="筛选表情符号">Filter emoji</li>
+    <li data-exp="查找分支…">Find a branch...</li>
+    <li data-exp="关注 @githubstatus">Follow @githubstatus</li>
+    <li data-exp="忘记密码？">Forgot password?</li>
+    <li data-exp="指定作者">From these owners</li>
+    <li data-exp="正在获取可用的学校信息…">Gathering available school information...</li>
+    <li data-exp="您会收到 Web 钩子每当 GitHub">Get webhook notifications whenever GitHub</li>
+    <li data-exp="GitHub Copilot 免费版">GitHub Copilot Free</li>
+    <li data-exp="GitHub 技能课程">GitHub Skills</li>
+    <li data-exp="跳转到默认分支">Go to default branch</li>
+    <li data-exp="总计">Gross amount</li>
+    <li data-exp="包含已链接">Has linked</li>
+    <li data-exp="医疗健康">Healthcare</li>
+    <li data-exp="永久的隐藏该信息">Hide this notice forever</li>
+    <li data-exp="我已">I have done a</li>
+    <li data-exp="IDE 操作">IDEs actions</li>
+    <li data-exp="您的">If you have</li>
+    <li data-exp="Pages 事故">Incident with Pages</li>
+    <li data-exp="增加对比度">Increase Contrast</li>
+    <li data-exp="安装">Installation</li>
+    <li data-exp="邀请继任者">Invite a successor</li>
+    <li data-exp="议题模板">Issue templates</li>
+    <li data-exp="1月">Jan</li>
+    <li data-exp="跟踪任务">Keep track of your tasks</li>
+    <li data-exp="大模型">Large context</li>
+    <li data-exp="最新发行">Latest release</li>
+    <li data-exp="了解更多关于 CVSS 计分的信息">Learn more about CVSS scoring</li>
+    <li data-exp="了解更多关于克隆地址的信息">Learn more about clone URLs</li>
+    <li data-exp="了解更多关于 npm 软件包的信息">Learn more about npm packages</li>
+    <li data-exp="了解更多关于 CLI 的信息">Learn more about the CLI</li>
+    <li data-exp="好">Like</li>
+    <li data-exp="链接到社交账户">Link to social profile</li>
+    <li data-exp="正在加载依赖项审查…">Loading Dependency Review...</li>
+    <li data-exp="锁定文件">Lockfile</li>
+    <li data-exp="让一个工作流可在其他工作流中重复使用。">Make a workflow reusable in other workflows.</li>
+    <li data-exp="管理 Copilot 代码审查中的静态分析工具">Manage static analysis tools in Copilot code review</li>
+    <li data-exp="Markdown 有两种链接类型：">Markdown has two types of links:</li>
+    <li data-exp="成员和外部协作者">Members and outside collaborators</li>
+    <li data-exp="提及的团队">Mentioned team</li>
+    <li data-exp="合并中">Merging</li>
+    <li data-exp="镜像">Mirrors</li>
+    <li data-exp="每月批量赞助">Monthly bulk sponsorship</li>
+    <li data-exp="❤️ 回应最多">Most heart (❤️) reactions</li>
+    <li data-exp="当…时，将议题移至此处">Move issues here when…</li>
+    <li data-exp="名称不能为空">Name can't be blank</li>
+    <li data-exp="新建 GPG 密钥">New GPG key</li>
+    <li data-exp="新所有者的 GitHub 用户名或组织名称">New owner’s GitHub username or organization name</li>
+    <li data-exp="新添加的">Newly added</li>
+    <li data-exp="尚未发出归属邀请">No attribution invitations have been sent</li>
+    <li data-exp="尚无部署环境">No deployment environments found</li>
+    <li data-exp="无新提交">No new commits</li>
+    <li data-exp="未发布任何版本">No releases published</li>
+    <li data-exp="当前服务器无法为您的请求提供服务。">No server is currently available to service your request.</li>
+    <li data-exp="未找到">Not found</li>
+    <li data-exp="11月">Nov</li>
+    <li data-exp="好的，您已成功删除该密钥。">Okay, you have successfully deleted that key.</li>
+    <li data-exp="只有管理员可以删除议题">Only adminstrators can delete issues</li>
+    <li data-exp="在 Visual Studio Code 中打开">Open in Visual Studio Code</li>
+    <li data-exp="正在打开代码空间">Opening in codespace</li>
+    <li data-exp="项目">PROGRAMS</li>
+    <li data-exp="密码">Password</li>
+    <li data-exp="按年支付">Pay yearly</li>
+    <li data-exp="更新了选定仓库的权限。">Permissions updated for selected repositories.</li>
+    <li data-exp="将此置顶到您的个人资料，对所有人可见">Pin this to your personal profile, visible to everyone</li>
+    <li data-exp="请遵守此仓库的">Please follow this repository's</li>
+    <li data-exp="邮政编码">Postal/Zip code</li>
+    <li data-exp="预览评论">Preview comment</li>
+    <li data-exp="私下漏洞报告">Private vulnerability reporting</li>
+    <li data-exp="项目详情">Project details</li>
+    <li data-exp="受保护的标签已弃用">Protected tags have been deprecated</li>
+    <li data-exp="发布">Publishing</li>
+    <li data-exp="问题 1/2">Question 1 of 2</li>
+    <li data-exp="了解关于第三方访问的信息。">Read about third-party access.</li>
+    <li data-exp="读取用户公钥">Read user public keys</li>
+    <li data-exp="最近提交…">Recent Commits</li>
+    <li data-exp="恢复码">Recovery codes</li>
+    <li data-exp="注册于 -">Registered -</li>
+    <li data-exp="删除缓存">Remove cache</li>
+    <li data-exp="重新打开">Reopened</li>
+    <li data-exp="仓库访问即将推出 ✨">Repository access coming soon ✨</li>
+    <li data-exp="仓库项目">Repository projects</li>
+    <li data-exp="GitHub.com 上的议题请求">Requests for Issues on GitHub.com</li>
+    <li data-exp="要求批准审查">Required approvals</li>
+    <li data-exp="恢复">Restore</li>
+    <li data-exp="按字母倒序">Reverse alphabetical</li>
+    <li data-exp="审查、推送、评论">Reviews, Pushes, Comments</li>
+    <li data-exp="规则状态">Rule status</li>
+    <li data-exp="短信/文本信息配置成功。">SMS/Text message successfully configured.</li>
+    <li data-exp="保存状态">Save jobs profile</li>
+    <li data-exp="学校">Schools</li>
+    <li data-exp="按用户名搜索">Search by username</li>
+    <li data-exp="搜索或筛选使用情况（输入时更新图表）">Search or filter usage (chart updates as you type)</li>
+    <li data-exp="检测到">Secret detected</li>
+    <li data-exp="安全操作">Security actions</li>
+    <li data-exp="查看更多关于协作式编码的信息">See more about collaborative coding</li>
+    <li data-exp="选择一个提交范围">Select a range of commits</li>
+    <li data-exp="选择备用电子邮箱">Select email to become backup</li>
+    <li data-exp="衬线">Serif</li>
+    <li data-exp="显示附加设置">Show additional settings</li>
+    <li data-exp="显示陈旧的评论">Show outdated comments</li>
+    <li data-exp="退出">Sign out</li>
+    <li data-exp="斜杠命令">Slash Commands</li>
+    <li data-exp="抱歉，我们未找到此仓库的任何部署。">Sorry, we couldn’t find any deployments for this repository.</li>
+    <li data-exp="压缩，合并，变基">Squash, Merge, Rebase</li>
+    <li data-exp="申请">Start an application</li>
+    <li data-exp="状态和详情">Status and details</li>
+    <li data-exp="已成功将您的 GitHub 账户与 Patreon 关联。">Successfully connected your GitHub account with Patreon.</li>
+    <li data-exp="支持的语言">Supported language</li>
+    <li data-exp="已同步">Synced</li>
+    <li data-exp="任务">Task</li>
+    <li data-exp="模板名称">Template name</li>
+    <li data-exp="该链接必须包含">The URL must contain</li>
+    <li data-exp="以下邀请将被取消：">The following invitations will be canceled:</li>
+    <li data-exp="世界软件博览会就在这里。">The world’s fair of software is here.</li>
+    <li data-exp="没有任何已发布的安全公告">There aren't any published security advisories</li>
+    <li data-exp="这些成员不允许绕过。">These members cannot bypass.</li>
+    <li data-exp="此分支已过时">This branch is out-of-date</li>
+    <li data-exp="这是最右边的栏目">This is the right-most column</li>
+    <li data-exp="这将是您在 GitHub 上的账户名称。">This will be the name of your account on GitHub.</li>
+    <li data-exp="此工作流需要维护者批准。">This workflow requires approval from a maintainer.</li>
+    <li data-exp="要增加您的并发限制，请升级您的">To increase your concurrency limit, upgrade your</li>
+    <li data-exp="用于构建游戏开发 CI 管道的工具">Tools for building a CI pipeline for game development</li>
+    <li data-exp="表情回应总数">Total reactions</li>
+    <li data-exp="尚未启用双因素身份验证。">Two-factor authentication is not enabled yet.</li>
+    <li data-exp="无法使用 GitHub Mobile 进行验证？">Unable to verify with GitHub Mobile?</li>
+    <li data-exp="未知语言">Unknown languages</li>
+    <li data-exp="取消标星此仓库">Unstar this repository</li>
+    <li data-exp="更新">Update link</li>
+    <li data-exp="立即升级以访问 Spark">Upgrade now to access Spark</li>
+    <li data-exp="使用组织的支付方式">Use the organization’s payment method</li>
+    <li data-exp="用户">Users</li>
+    <li data-exp="引入的文件">Vendored files</li>
+    <li data-exp="查看全部">View all</li>
+    <li data-exp="查看和更新您的电子邮箱地址">View and update your email addresses</li>
+    <li data-exp="查看最近一次扫描日志">View last scan log</li>
+    <li data-exp="查看主题">View topic</li>
+    <li data-exp="WTFPL 许可证">WTFPL license</li>
+    <li data-exp="Web 钩子指南">Webhooks Guide</li>
+    <li data-exp="您的目标基于什么？">What is your goal based on?</li>
+    <li data-exp="您的手机就绪后，请点击下面的按钮。">When your phone is ready, click the button below.</li>
+    <li data-exp="将更新">Will update</li>
+    <li data-exp="工作流路径模式">Workflow path pattern</li>
+    <li data-exp="编写无障碍声明">Writing an accessibility statement</li>
+    <li data-exp="您无法删除此受保护分支。">You can't delete this protected branch.</li>
+    <li data-exp="您还没有任何协作者.">You don't have any collaborators yet.</li>
+    <li data-exp="您有未读通知">You have unread notifications</li>
+    <li data-exp="您表达看法">You reacted</li>
+    <li data-exp="当前为单文件模式">You're in single-file mode</li>
+    <li data-exp="您的成就将显示在您的个人资料中。">Your achievements will be shown on your profile.</li>
+    <li data-exp="您的新个人访问令牌">Your new personal access token</li>
+    <li data-exp="您的快捷回复已成功更新。">Your saved reply was updated successfully.</li>
+    <li data-exp="闪电图标">Zap icon</li>
+    <li data-exp="添加了一个引用此问题的提交">added a commit that referenced this issue</li>
+    <li data-exp="一个事件，">an incident,</li>
+    <li data-exp="请求批准:">approval requested by</li>
+    <li data-exp="分支具有未合并的提交。">branch has unmerged commits.</li>
+    <li data-exp="已经发生了变化，并且有">changed and there have been</li>
+    <li data-exp="命令模式">command mode</li>
+    <li data-exp="珊瑚红">coral</li>
+    <li data-exp="删除这些组织">delete these organizations</li>
+    <li data-exp="因为错误">due to an error</li>
+    <li data-exp="可执行文件">executable file</li>
+    <li data-exp="筛选器。">filter yet.</li>
+    <li data-exp="论坛">forums</li>
+    <li data-exp="他">he/him</li>
+    <li data-exp="包括个人 Copilot 许可证。">include personal Copilot licenses.</li>
+    <li data-exp="现已改为按用量计费。设置每位用户的预算以管理成本。">is now usage-based. Set a per-user budget to manage costs.</li>
+    <li data-exp="最新版本">latest version</li>
+    <li data-exp="区分大小写">match case</li>
+    <li data-exp="不敏感">non-sensitive</li>
+    <li data-exp="在 GitHub Desktop 中打开">open this in GitHub Desktop</li>
+    <li data-exp="我们的">our</li>
+    <li data-exp="预构建设置">prebuild configurations</li>
+    <li data-exp="推送">push</li>
+    <li data-exp="仓库，排序按">repositories sorted by</li>
+    <li data-exp="规则">rules</li>
+    <li data-exp="风险警报。">severity alert.</li>
+    <li data-exp="个星标使用语言">stars written in</li>
+    <li data-exp="针对">targeting this</li>
+    <li data-exp="以获取更高额度和高级模型。">to access higher limits and premium models.</li>
+    <li data-exp="到这个仓库？部署密钥始终具有拉取访问权限。">to this repository? Deploy keys always have pull access.</li>
+    <li data-exp="解锁了对话">unlocked this conversation</li>
+    <li data-exp="仅对组织成员可见。">visible only to members of the organization.</li>
+    <li data-exp="作为此操作的一部分将被重新启用">will be re-enabled as part of this action</li>
+    <li data-exp="链接到您所在公司的 GitHub 组织。">your company’s GitHub organization to link it.</li>
+  </ul>
+</main>
+<script>
+  // 动态插入一段，用于验证 MutationObserver 能捕获后续节点
+  setTimeout(function () {
+    document.getElementById('dynamic').innerHTML =
+      '<div class="asset"><a href="artifact.bin" download>SteamTools-v3.0.0-win-x64.exe</a><span>Contributors</span></div>';
+  }, 600);
+</script>
+</body>
+</html>

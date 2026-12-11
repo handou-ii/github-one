@@ -1,0 +1,16 @@
+# 构建产物
+/out/
+/downloads/
+*.exe
+*.log
+/run.log
+
+# Go 模块缓存与临时工具链
+/.gopath/
+/.godl/
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
+.DS_Store

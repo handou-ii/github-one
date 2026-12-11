@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>正在打开 GitHub</title>
+<style>
+  /* 启动闸门页：本机直出，不依赖网络，永远先于远端页面出现。
+     存在的唯一目的——任何时刻窗口里都得有东西，不能是一块白板。 */
+  :root {
+    --bg: #f6f8fa; --card: #ffffff; --line: #d1d9e0;
+    --ink: #1f2328; --muted: #59636e; --accent: #1f883d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --card:#151b23; --line:#3d444d; --ink:#f0f6fc; --muted:#9198a1; --accent:#238636; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; place-items: center; background: var(--bg); color: var(--ink);
+    font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  .card {
+    width: min(460px, calc(100vw - 48px));
+    padding: 34px 34px 28px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(31,35,40,.08); text-align: center;
+  }
+  h1 { margin: 0 0 4px; font-size: 17px; font-weight: 600; letter-spacing: .2px; }
+  .sub { margin: 0 0 22px; font-size: 12px; color: var(--muted); }
+  .spinner {
+    width: 34px; height: 34px; margin: 0 auto 18px;
+    border: 3px solid var(--line); border-top-color: var(--accent);
+    border-radius: 50%; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .status { font-size: 14px; font-weight: 500; min-height: 22px; }
+  .elapsed { margin-top: 6px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { position: relative; height: 4px; margin: 20px 0 0; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar::after {
+    content: ""; position: absolute; inset: 0; width: 40%; border-radius: 99px;
+    background: var(--accent); animation: slide 1.4s ease-in-out infinite;
+  }
+  @keyframes slide { 0% { left: -40%; } 100% { left: 100%; } }
+  .fail .spinner, .fail .bar { display: none; }
+  .hint { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+  button {
+    margin-top: 18px; padding: 8px 22px; font: inherit; font-weight: 600;
+    color: #fff; background: var(--accent); border: 0; border-radius: 7px; cursor: pointer;
+  }
+  button:hover { filter: brightness(1.06); }
+  button:active { transform: translateY(1px); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="spinner" id="sp"></div>
+  <h1>GitHub 一体客户端</h1>
+  <p class="sub">加速 · 中文化 · 下载</p>
+  <div class="status" id="st">正在连接 GitHub…</div>
+  <div class="elapsed" id="tm">已等待 0 秒</div>
+  <div class="bar"></div>
+  <p class="hint" id="hint">首次打开需要测几个出口，可能要几秒。</p>
+  <button id="rt" hidden>重试</button>
+</div>
+<script>
+(function () {
+  "use strict";
+  var u = new URLSearchParams(location.search).get("u") || "https://github.com";
+
+  // 这里**刻意不做「先探测再跳转」**。
+  // 实测加了探测之后成功率反而下降：探测会先把那个能用的出口抽走，
+  // 真正的跳转还得再抽一次签——等于把「抽中一次」变成「连中两次」。
+  // 直接跳转的版本此前是 10/10，所以这里只负责把画面填上，不替导航做决定。
+  //
+  // 关键点：Chromium 在新文档到达之前会一直显示当前页面，所以这段等待期
+  // 用户看到的是这张卡片，而不是一块白板——白板问题就是这么消掉的。
+  var DELAY_MS = 700;      // 让卡片先画出来，再跳
+  var STUCK_MS = 20000;    // 20 秒还停在这页 = 导航卡住了，给重试
+
+  var card = document.getElementById("card");
+  var st = document.getElementById("st");
+  var tm = document.getElementById("tm");
+  var hint = document.getElementById("hint");
+  var rt = document.getElementById("rt");
+
+  var t0 = Date.now(), ticker = null, jumping = false;
+
+  function tick() { tm.textContent = "已等待 " + Math.floor((Date.now() - t0) / 1000) + " 秒"; }
+  ticker = setInterval(tick, 500);
+  tick();
+
+  function jump() {
+    jumping = true;
+    card.classList.remove("fail");
+    rt.hidden = true;
+    st.textContent = "正在打开 GitHub…";
+    hint.textContent = "首次打开需要探几个出口，可能要几秒。";
+    location.replace(u);
+  }
+
+  setTimeout(jump, DELAY_MS);
+
+  // 停留超过 STUCK_MS 说明导航没成——这时才给人一个按钮，而不是让他干等
+  setTimeout(function () {
+    if (!jumping) return;
+    clearInterval(ticker);
+    card.classList.add("fail");
+    st.textContent = "打开超时";
+    tm.textContent = "";
+    hint.textContent = "这条网络此刻没抽到能用的出口。点重试，或者稍等一会儿。";
+    rt.hidden = false;
+  }, STUCK_MS);
+
+  rt.addEventListener("click", function () {
+    t0 = Date.now();
+    clearInterval(ticker);
+    ticker = setInterval(tick, 500);
+    jump();
+    setTimeout(function () {
+      card.classList.add("fail");
+      st.textContent = "打开超时";
+      tm.textContent = "";
+      rt.hidden = false;
+    }, STUCK_MS);
+  });
+})();
+</script>
+</body>
+</html>

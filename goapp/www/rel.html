@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>假 Release 页面（回归用）</title>
+<style>
+  body{margin:0;background:#fff;color:#1f2328;font:14px/1.6 -apple-system,"Segoe UI",sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 32px 120px}
+  h1{font-size:26px;margin:0 0 4px}
+  .tag{display:inline-block;border:1px solid #1f883d;color:#1a7f37;border-radius:999px;padding:0 8px;font-size:12px}
+  h2{font-size:18px;margin:26px 0 8px}
+  .Box-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #d0d7de;
+           border-radius:6px;margin-bottom:8px}
+  .Box-row a{flex:1;color:#0969da;text-decoration:none;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  .Box-row a:hover{text-decoration:underline}
+  .color-fg-muted{color:#656d76;font-size:12px}
+  .note{margin-top:20px;padding:10px 12px;background:#fff8c5;border:1px solid #d4a72c;border-radius:6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="repo-name">回归用假页面 / 模拟发行版</h1>
+  <p><span class="tag">最新</span> <span class="color-fg-muted">v1.0.0</span></p>
+  <p class="color-fg-muted" id="purpose">本页只用于验证下载面板：资产链接的路径与真实 GitHub 一致，文件由本地服务提供，离线可复现。</p>
+
+  <h2 id="assets-title">资源</h2>
+  <div id="assets">
+    <div class="Box-row">
+      <a href="/releases/download/v1.0.0/big-payload.bin">big-payload.bin</a>
+      <span class="color-fg-muted">sha256:0000000000000000000000000000000000000000000000000000</span>
+      <span class="color-fg-muted">24 MB</span>
+    </div>
+    <div class="Box-row">
+      <a href="/releases/download/v1.0.0/small-payload.bin">small-payload.bin</a>
+      <span class="color-fg-muted">24 MB</span>
+    </div>
+  </div>
+
+  <div class="note">
+    点任意文件名即可开始下载：字节由宿主分段并发拉取，进度显示在右下角面板里。
+  </div>
+</div>
+</body>
+</html>
