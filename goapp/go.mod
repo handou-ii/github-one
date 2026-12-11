@@ -1,4 +1,4 @@
-module poc-webview2
+module github-one
 
 go 1.22.10
 
