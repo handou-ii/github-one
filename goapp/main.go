@@ -46,8 +46,8 @@ var downloadsDir string
 
 func dlDirPath() string { return downloadsDir }
 
-// appVersion 是发布版本号。1.0 为首个公开版本。
-const appVersion = "1.0"
+// appVersion 是发布版本号。1.0 为首个公开版本，1.0.1 修正浏览器数据目录命名。
+const appVersion = "1.0.1"
 
 // watchSecs 返回自测观察窗长度。默认 14 秒，POC_WATCH 可覆盖——
 // 启动页多了一次探测往返，14 秒有时会把「正在打开」这一帧截在窗口里，
@@ -333,11 +333,14 @@ func main() {
 		return
 	}
 
-	dataPath := filepath.Join(os.Getenv("LOCALAPPDATA"), "PocWebView2", "userdata")
+	// 浏览器数据目录（历史记录、Cookie、缓存都在这里）。
+	// 目录名必须与程序名一致，不要沿用开发阶段的临时命名：
+	// 换了名字就等于换了一个全新的 profile，老版本留下的记录不会被继承。
+	dataPath := filepath.Join(os.Getenv("LOCALAPPDATA"), "GitHubOneClient", "userdata")
 	// POC_PROFILE 指定独立的浏览器配置目录，换新目录即等于清空磁盘缓存，
 	// 用来确认页面确实是从网络取回、而不是命中上一轮的缓存。
 	if v := os.Getenv("POC_PROFILE"); v != "" {
-		dataPath = filepath.Join(os.Getenv("LOCALAPPDATA"), "PocWebView2", "userdata-"+v)
+		dataPath = filepath.Join(os.Getenv("LOCALAPPDATA"), "GitHubOneClient", "userdata-"+v)
 	}
 	_ = os.MkdirAll(dataPath, 0o755)
 

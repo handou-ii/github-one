@@ -2,7 +2,7 @@
 
 把「访问加速 + 界面中文化 + 发行版下载」合到一个单文件 Windows 程序里。双击即用，不装扩展、不改 hosts、不要管理员权限。
 
-当前版本：**1.0**
+当前版本：**1.0.1**
 
 ---
 
@@ -97,6 +97,24 @@ go build -trimpath -ldflags "-s -w -H windowsgui" -o ../out/GitHubOneClient.exe 
 - **阻断时段性**：个别时段整段出口都不可用，此时任何重放都救不回来，程序会给出错误页或超时提示。
 - **仅 Windows**：依赖 WebView2 运行时。
 - **未做**：私有仓库认证、断点续传、多镜像前缀测速、`git clone` 加速。
+
+---
+
+## 浏览器数据放在哪
+
+程序本身是无状态的，历史记录、Cookie、登录状态、页面缓存都存在这里：
+
+```
+%LOCALAPPDATA%\GitHubOneClient\userdata
+```
+
+所以**重新下载 exe 不会带走历史记录**——exe 换了，数据目录没换，看到的还是上一次留下的记录。
+
+想恢复成全新环境，退出程序后删掉整个 `%LOCALAPPDATA%\GitHubOneClient` 目录即可，下次启动会自动重建。
+
+> 1.0.1 起数据目录名从 `PocWebView2` 改为 `GitHubOneClient`，与程序名一致。
+> 若你运行过 1.0，旧的 `%LOCALAPPDATA%\PocWebView2` 已不再被读取，可以直接删除。
+
 
 ---
 
