@@ -51,6 +51,8 @@ func loadRoutes(b []byte) error {
 	if err := json.Unmarshal(b, &routes); err != nil {
 		return err
 	}
+	routesMu.Lock()
+	defer routesMu.Unlock()
 	if routes.Exact == nil {
 		routes.Exact = map[string][]string{}
 	}
@@ -168,7 +170,12 @@ const (
 	// 实测把浏览器挂到 45 秒才报错（run.log 11:45:21 那两条竞速验收）。
 	// 超过预算就放手，让浏览器自己显示错误页——能给用户重试的机会，
 	// 比无声挂着一条死连接强。
-	handshakeBudget = 9 * time.Second
+	//
+	// 2026-12-12 由 9 秒放宽到 15 秒：出口池整体被封时（当天 11 个硬编码 IP
+	// 一分钟内同时失效），9 秒只够抽 4 轮签，实测 20 轮重放 0 次成功；放宽后
+	// 同样的封锁强度能多抽 2~3 轮，且 DoH 补池需要约 1~4 秒把新出口补进来，
+	// 预算太短会在补池生效前就把连接判死。代价是极端情况下错误页晚 6 秒出现。
+	handshakeBudget = 15 * time.Second
 	gateWaitMax     = 5 * time.Second
 )
 
@@ -393,6 +400,8 @@ func healthLines() []string {
 // ---------- 候选与竞速 ----------
 
 func candidates(host string) []string {
+	routesMu.RLock()
+	defer routesMu.RUnlock()
 	if ips, ok := routes.Exact[host]; ok && len(ips) > 0 {
 		return ips
 	}
@@ -449,7 +458,7 @@ func probeUpstream(host, ip, port string, timeout time.Duration) bool {
 	_ = conn.SetDeadline(time.Now().Add(timeout))
 
 	req := "HEAD / HTTP/1.1\r\nHost: " + host + "\r\n" +
-		"User-Agent: GitHubOneClient/1.0\r\nAccept: */*\r\nConnection: close\r\n\r\n"
+		"User-Agent: GitHubOneClient/" + appVersion + "\r\nAccept: */*\r\nConnection: close\r\n\r\n"
 	if _, werr := io.WriteString(conn, req); werr != nil {
 		return false
 	}
@@ -466,6 +475,7 @@ func warmUpExits() {
 	done := map[string]bool{}
 	type job struct{ host, ip string }
 	var jobs []job
+	routesMu.RLock()
 	for host, ips := range routes.Exact {
 		for _, ip := range ips {
 			if done[ip] {
@@ -475,9 +485,11 @@ func warmUpExits() {
 			jobs = append(jobs, job{host, ip})
 		}
 	}
+	routesMu.RUnlock()
 	start := time.Now()
 	sem := make(chan struct{}, 8)
 	var wg sync.WaitGroup
+	var verified int64
 	for _, j := range jobs {
 		wg.Add(1)
 		go func(j job) {
@@ -485,6 +497,7 @@ func warmUpExits() {
 			sem <- struct{}{}
 			defer func() { <-sem }()
 			if probeUpstream(j.host, j.ip, "443", 2500*time.Millisecond) {
+				atomic.AddInt64(&verified, 1)
 				markVerified(j.ip)
 			} else {
 				markBad(j.ip, "预检未通过")
@@ -492,10 +505,15 @@ func warmUpExits() {
 		}(j)
 	}
 	wg.Wait()
-	note("出口预检完成：%d 个候选 IP，耗时 %dms（结论仅用于排序，不影响可用性）",
-		len(jobs), time.Since(start).Milliseconds())
+	note("出口预检完成：%d 个候选 IP（%d 个通过），耗时 %dms（结论仅用于排序，不影响可用性）",
+		len(jobs), atomic.LoadInt64(&verified), time.Since(start).Milliseconds())
 	for _, l := range healthLines() {
 		note("出口账本 %s", l)
+	}
+	// 一个都没通过 = 整张静态表已经过期，立刻去 DNS 要一批新的。
+	// 这不是致命错误：补池是后台的，浏览器当前这条连接该怎么失败还怎么失败。
+	if len(jobs) > 0 && atomic.LoadInt64(&verified) == 0 {
+		requestRefresh("启动预检全部失败")
 	}
 }
 
@@ -779,6 +797,10 @@ func tunnelConnect(c net.Conn, br *bufio.Reader, host, port string) (ip string, 
 		return ip, total, true, true, attempts
 	}
 
+	// 走到这里说明整条预算烧完了，一个出口都没谈成。这正是静态表整体过期的
+	// 典型形态（2026-12-12：11 个硬编码 IP 同时失效），去 DNS 要一批新出口，
+	// 救的是浏览器的**下一次**重试——本次请求已经救不回来了。
+	requestRefresh("隧道全部出口失败")
 	recordStat(proxyStat{Host: host, Upstream: lastIP, Attempts: 1, OK: false,
 		ElapsedMs: time.Since(start).Milliseconds(), Err: fmt.Sprint(lastErr)})
 	return lastIP, 0, false, sentOK, 1

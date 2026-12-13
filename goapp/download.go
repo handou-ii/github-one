@@ -143,7 +143,7 @@ func probeAsset(ctx context.Context, cl *http.Client, rawURL string) (size int64
 		return 0, false, err
 	}
 	req.Header.Set("Range", "bytes=0-0")
-	req.Header.Set("User-Agent", "GitHubOneClient/1.0")
+	req.Header.Set("User-Agent", "GitHubOneClient/"+appVersion)
 	resp, err := cl.Do(req)
 	if err != nil {
 		return 0, false, err
@@ -183,7 +183,7 @@ func (t *dlTask) fetchSeg(f *os.File, cl *http.Client, start, end int64) error {
 			return err
 		}
 		req.Header.Set("Range", fmt.Sprintf("bytes=%d-%d", start, end))
-		req.Header.Set("User-Agent", "GitHubOneClient/1.0")
+		req.Header.Set("User-Agent", "GitHubOneClient/"+appVersion)
 
 		resp, err := cl.Do(req)
 		if err != nil {
@@ -245,7 +245,7 @@ func (t *dlTask) singleStream(f *os.File, cl *http.Client) error {
 	if err != nil {
 		return err
 	}
-	req.Header.Set("User-Agent", "GitHubOneClient/1.0")
+	req.Header.Set("User-Agent", "GitHubOneClient/"+appVersion)
 	resp, err := cl.Do(req)
 	if err != nil {
 		return err

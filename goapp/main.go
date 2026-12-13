@@ -46,7 +46,11 @@ var downloadsDir string
 
 func dlDirPath() string { return downloadsDir }
 
-// appVersion 是发布版本号。1.0 为首个公开版本，1.0.1 修正浏览器数据目录命名。
+// appVersion 是发布版本号。
+//
+//	1.0   首个公开版本
+//	1.0.1 修正浏览器数据目录命名（PocWebView2 → GitHubOneClient）；
+//	      出口池扩容 + 运行时 DoH 补池 + 握手预算 9s → 15s（整表被封时的容量修复）
 const appVersion = "1.0.1"
 
 // watchSecs 返回自测观察窗长度。默认 14 秒，POC_WATCH 可覆盖——
@@ -245,11 +249,18 @@ func main() {
 		note("代理启动失败: %v", err)
 		return
 	}
-	note("代理已启动 %s（共 %d 个精确覆写域 + %d 条后缀规则）", proxyAddr, len(routes.Exact), len(routes.Suffixes))
+	nExact, nSuffix := routeCounts()
+	note("代理已启动 %s（共 %d 个精确覆写域 + %d 条后缀规则）", proxyAddr, nExact, nSuffix)
 
 	// 出口预检只用于排序，异步跑：窗口该多快就多快开，预检结果回来后
 	// 后续连接的候选顺序会自然变好。
-	go warmUpExits()
+	//
+	// 顺序很重要：先向 DoH 补池（约 100ms~4s），再预检。反过来的话，
+	// 预检的是那张即将过期的静态表，新出口还要等下一次预检才被认识。
+	go func() {
+		refreshRoutesViaDoH("启动")
+		warmUpExits()
+	}()
 
 	// 竞速验收：走本进程代理连续取 N 次登录页，统计真实成功率。
 	// POC_RACETEST=次数；再加 POC_RACETEST_ONLY=1 则只跑验收、不开窗口。
